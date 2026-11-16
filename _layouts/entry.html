@@ -4,6 +4,15 @@ layout: default
 
 <section class="post{% if page.collection == 'publications' %} publication-entry{% endif %}">
   <h2>{{ page.title }}</h2>
+  {% if page.awards %}
+    <blockquote class="award">
+      <span class="award-star" aria-hidden="true">★</span>
+      <span class="award-lines">
+        {% for award in page.awards %}<span>{% unless forloop.first %}+ {% endunless %}{{ award }}</span>{% endfor %}
+      </span>
+      {% if page.competition %}<span class="award-competition">{{ page.competition }}</span>{% endif %}
+    </blockquote>
+  {% endif %}
   {{ content }}
   {% if page.collection != "publications" and page.date %}
     <span class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>

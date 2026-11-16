@@ -148,6 +148,38 @@ blockquote {
 	padding: .5rem .75rem;
 }
 
+blockquote.award {
+	align-items: center;
+	display: flex;
+	gap: .75rem;
+	margin: 0 0 .5rem 0;
+}
+
+blockquote.award * {
+	background: none;
+}
+
+.award-star {
+	color: #B91C2E;
+	font-size: 1.5rem;
+	font-style: normal;
+	line-height: 1;
+}
+
+.award-lines {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.award-competition {
+	color: #B91C2E;
+	font-family: 'Latin Modern Mono', 'Computer Modern Typewriter', monospace;
+	font-style: normal;
+	text-align: right;
+	white-space: nowrap;
+}
+
 h1,h2,h3,h4,h5 {
 	line-height: 1;
 	margin: 1rem 0;

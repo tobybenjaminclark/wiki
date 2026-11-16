@@ -2,6 +2,9 @@
 title: Jazzhands
 date: 2023-11-04
 category: competitions
+competition: HackNotts 2023
+awards:
+  - 1st Place
 description: Jazzhands is a gesture controlled, action-based rhythm game developed at HackNotts84, showcased at EGX 2024, and featured on the BBC.
 ---
 
