@@ -18,4 +18,5 @@
       {% endfor %}
     </ul>
   </nav>
+  {% if page.url == "/" %}{% include visitor_counter.html %}{% endif %}
 </header>

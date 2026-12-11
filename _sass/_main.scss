@@ -372,3 +372,109 @@ figcaption {
         display: none !important;
     }
 }
+
+.visitor-counter {
+	align-items: center;
+	display: flex;
+	gap: .4rem;
+	justify-content: flex-end;
+	margin: 1rem 1rem 0 0;
+	font-size: .85rem;
+}
+
+.visitor-counter[hidden] {
+	display: none;
+}
+
+.flip-counter {
+	display: inline-flex;
+	gap: 2px;
+}
+
+.flip-card {
+	--flip-h: 1.5rem;
+	background: #10263B;
+	border-radius: 3px;
+	box-shadow: 0 1px 2px rgba(0,0,0,.25);
+	color: #FDFBF9;
+	display: inline-block;
+	font-family: "Latin Modern Mono", monospace;
+	font-size: 1rem;
+	height: var(--flip-h);
+	perspective: 6rem;
+	position: relative;
+	width: 1.05rem;
+}
+
+.flip-card .half {
+	background: #10263B;
+	left: 0;
+	overflow: hidden;
+	position: absolute;
+	right: 0;
+	height: 50%;
+	text-align: center;
+}
+
+.flip-card .half > span {
+	display: block;
+	height: var(--flip-h);
+	line-height: var(--flip-h);
+}
+
+.flip-card .top {
+	border-radius: 3px 3px 0 0;
+	top: 0;
+	transform-origin: bottom;
+}
+
+.flip-card .bottom {
+	border-radius: 0 0 3px 3px;
+	bottom: 0;
+	transform-origin: top;
+}
+
+.flip-card .bottom > span {
+	margin-top: calc(var(--flip-h) / -2);
+}
+
+.flip-card::after {
+	background: rgba(0,0,0,.45);
+	content: "";
+	height: 1px;
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: 50%;
+	z-index: 3;
+}
+
+.flip-card .leaf {
+	backface-visibility: hidden;
+	z-index: 2;
+}
+
+.flip-card.flipping .top.leaf {
+	animation: flip-top 70ms ease-in forwards;
+}
+
+.flip-card.flipping .bottom.leaf {
+	animation: flip-bottom 70ms ease-out 70ms both;
+}
+
+@keyframes flip-top {
+	from { transform: rotateX(0); }
+	to { transform: rotateX(-90deg); }
+}
+
+@keyframes flip-bottom {
+	from { transform: rotateX(90deg); }
+	to { transform: rotateX(0); }
+}
+
+@media screen and (max-width: 45rem) {
+	.visitor-counter {
+		justify-content: flex-start;
+		margin-left: 1rem;
+	}
+}

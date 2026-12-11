@@ -55,4 +55,7 @@
   </style>
 
   {% include google_analytics.html %}
+  {% if jekyll.environment == "production" and site.goatcounter %}
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {% endif %}
 </head>

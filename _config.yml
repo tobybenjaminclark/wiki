@@ -8,6 +8,8 @@ author:
   name: Toby Benjamin Clark
 
 google_analytics: "G-GLLFKKQN44"
+# GoatCounter site code (the "CODE" in CODE.goatcounter.com); powers the homepage visitor counter
+goatcounter: "tobybenjaminclark"
 
 markdown: kramdown
 future: true

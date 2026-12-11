@@ -1,0 +1,67 @@
+{% if site.goatcounter %}
+<div class="visitor-counter" id="visitor-counter" hidden>
+  <span class="visitor-label">Visitors:</span>
+  <span class="flip-counter" aria-live="polite"></span>
+</div>
+<script>
+  (function () {
+    var wrap = document.getElementById('visitor-counter');
+    var board = wrap.querySelector('.flip-counter');
+    var MIN_DIGITS = 4, STEP_MS = 140;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function card(d) {
+      var c = document.createElement('span');
+      c.className = 'flip-card';
+      c.innerHTML =
+        '<span class="half top"><span>' + d + '</span></span>' +
+        '<span class="half bottom"><span>' + d + '</span></span>' +
+        '<span class="half top leaf"><span>' + d + '</span></span>' +
+        '<span class="half bottom leaf"><span>' + d + '</span></span>';
+      c.dataset.value = d;
+      return c;
+    }
+
+    function set(c, sel, d) { c.querySelector(sel + ' > span').textContent = d; }
+
+    function flip(c, next) {
+      var prev = c.dataset.value;
+      set(c, '.top:not(.leaf)', next);
+      set(c, '.top.leaf', prev);
+      set(c, '.bottom.leaf', next);
+      set(c, '.bottom:not(.leaf)', prev);
+      c.classList.remove('flipping');
+      void c.offsetWidth;
+      c.classList.add('flipping');
+      c.dataset.value = next;
+      setTimeout(function () { set(c, '.bottom:not(.leaf)', next); }, STEP_MS);
+    }
+
+    function show(n) {
+      var digits = String(n);
+      while (digits.length < MIN_DIGITS) digits = '0' + digits;
+      board.setAttribute('aria-label', n + ' visitors');
+      wrap.hidden = false;
+      digits.split('').forEach(function (target, i) {
+        var c = card(reduce ? target : '0');
+        board.appendChild(c);
+        if (reduce) return;
+        var steps = +target;
+        for (var s = 1; s <= steps; s++) {
+          (function (s) {
+            setTimeout(function () { flip(c, String(s)); }, 300 + i * 120 + s * STEP_MS);
+          })(s);
+        }
+      });
+    }
+
+    fetch('https://{{ site.goatcounter }}.goatcounter.com/counter/TOTAL.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var n = parseInt(String(data && data.count || '').replace(/\D/g, ''), 10);
+        if (!isNaN(n)) show(n);
+      })
+      .catch(function () {});
+  })();
+</script>
+{% endif %}
